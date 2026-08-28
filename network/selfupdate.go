@@ -506,7 +506,7 @@ func init() {
 	pforced = flag.BoolP(`forced`, ``, false, `是否强制升级。`)
 	pversion = flag.BoolP("version", "v", false, "显示版本号。")
 	pupgrade = flag.BoolP("upgrade", "", false, "更新版本。")
-	phelp = flag.BoolP(`help`, ``, false, `显示帮助。`)
+	phelp = flag.BoolP(`help`, `h`, false, `显示帮助。`)
 	pVerServer = flag.StringP("update_server", "", "", "版本服务器。")
 	prestart = flag.BoolP(`restart`, ``, false, `升级后是否重启程序。`)
 	flag.CommandLine.MarkHidden("restart")
