@@ -510,7 +510,8 @@ func init() {
 	pVerServer = flag.StringP("update_server", "", "", "版本服务器。")
 	prestart = flag.BoolP(`restart`, ``, false, `升级后是否重启程序。`)
 	flag.CommandLine.MarkHidden("restart")
-	logs.FDebug("GetParamString(\"BASH_KEY\",Env[%s],Default[%s],Param[])", utils.GetShowKey(keyId), "")
+	// 不要在此处用 logs.FDebug：init 早于主程序的日志初始化，FDebug 会直接 fmt.Printf 到 stdout，
+	// 只要宿主设了 log_fdebug=true，就会污染版本探测（-v）与 stream-json 协议通道。
 	if keyId != "" {
 		ppublish = flag.BoolP("publish", "", false, "发布新版本。")
 	}
